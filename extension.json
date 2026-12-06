@@ -1,0 +1,37 @@
+{
+	"name": "SupportedLanguages",
+	"author": [
+		"[https://kocka.tech/ Luka Simić]"
+	],
+	"url": "https://undertale.wiki/",
+	"descriptionmsg": "supportedlanguages-desc",
+	"license-name": "MIT",
+	"type": "other",
+	"requires": {
+		"MediaWiki": ">= 1.47.0"
+	},
+	"AutoloadNamespaces": {
+		"MediaWiki\\Extension\\SupportedLanguages\\": "includes/"
+	},
+	"Hooks": {
+		"MediaWikiServices": "main"
+	},
+	"HookHandlers": {
+		"main": {
+			"class": "MediaWiki\\Extension\\SupportedLanguages\\Hooks"
+		}
+	},
+	"MessagesDirs": {
+		"SupportedLanguages": [
+			"i18n"
+		]
+	},
+	"config_prefix": "wgSupportedLanguages",
+	"config": {
+		"List": {
+			"description": "Language codes selectable in user preferences; null allows all languages",
+			"value": null
+		}
+	},
+	"manifest_version": 2
+}
