@@ -15,6 +15,7 @@ class SupportedLanguagesPreferencesFactory extends DefaultPreferencesFactory {
 		private readonly ?array $supportedLanguages,
 		...$args
 	) {
+		// @phan-suppress-next-line PhanParamTooFewUnpack
 		parent::__construct( ...$args );
 	}
 
