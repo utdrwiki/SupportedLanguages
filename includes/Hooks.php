@@ -10,28 +10,30 @@ use MediaWiki\Preferences\PreferencesFactory;
 class Hooks implements MediaWikiServicesHook {
 	/** @inheritDoc */
 	public function onMediaWikiServices( $services ): void {
-		$services->redefineService( 'PreferencesFactory', fn (
+		$services->redefineService( 'PreferencesFactory', static function (
 			MediaWikiServices $services
-		): PreferencesFactory => new SupportedLanguagesPreferencesFactory(
-			$services->getMainConfig()->get( 'SupportedLanguagesList' ),
-			new ServiceOptions(
-				DefaultPreferencesFactory::CONSTRUCTOR_OPTIONS,
-				$services->getMainConfig()
-			),
-			$services->getContentLanguage(),
-			$services->getAuthManager(),
-			$services->getLinkRendererFactory()->create(),
-			$services->getNamespaceInfo(),
-			$services->getPermissionManager(),
-			$services->getLanguageConverterFactory()->getLanguageConverter(),
-			$services->getLanguageNameUtils(),
-			$services->getHookContainer(),
-			$services->getUserOptionsManager(),
-			$services->getLanguageConverterFactory(),
-			$services->getParserFactory(),
-			$services->getSkinFactory(),
-			$services->getUserGroupManager(),
-			$services->getSignatureValidatorFactory()
-		) );
+		): PreferencesFactory {
+			return new SupportedLanguagesPreferencesFactory(
+				$services->getMainConfig()->get( 'SupportedLanguagesList' ),
+				new ServiceOptions(
+					DefaultPreferencesFactory::CONSTRUCTOR_OPTIONS,
+					$services->getMainConfig()
+				),
+				$services->getContentLanguage(),
+				$services->getAuthManager(),
+				$services->getLinkRendererFactory()->create(),
+				$services->getNamespaceInfo(),
+				$services->getPermissionManager(),
+				$services->getLanguageConverterFactory()->getLanguageConverter(),
+				$services->getLanguageNameUtils(),
+				$services->getHookContainer(),
+				$services->getUserOptionsManager(),
+				$services->getLanguageConverterFactory(),
+				$services->getParserFactory(),
+				$services->getSkinFactory(),
+				$services->getUserGroupManager(),
+				$services->getSignatureValidatorFactory()
+			);
+		} );
 	}
 }
